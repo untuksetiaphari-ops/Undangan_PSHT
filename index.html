@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Undangan Halal Bihalal PSHT Sugihwaras</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: #0a0a0a;
+      background-image: radial-gradient(circle at 20% 30%, rgba(212, 175, 55, 0.15) 0%, rgba(0,0,0,0.95) 100%);
+      min-height: 100vh;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .invitation-card {
+      max-width: 550px;
+      width: 100%;
+      margin: 20px auto;
+      background: #0f0f0f;
+      border-radius: 48px 48px 48px 32px;
+      box-shadow: 0 30px 50px -15px rgba(0,0,0,0.6), 0 0 0 2px rgba(212,175,55,0.3);
+      overflow: hidden;
+      transition: transform 0.2s ease;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Pola Ketupat sebagai background overlay */
+    .invitation-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: repeating-linear-gradient(45deg, rgba(212,175,55,0.03) 0px, rgba(212,175,55,0.03) 2px, transparent 2px, transparent 8px),
+                        repeating-linear-gradient(135deg, rgba(212,175,55,0.03) 0px, rgba(212,175,55,0.03) 2px, transparent 2px, transparent 8px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Gambar Masjid (siluet) di pojok kanan bawah */
+    .invitation-card::after {
+      content: "";
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      width: 120px;
+      height: 120px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23d4af37' opacity='0.15'%3E%3Cpath d='M12 2L1 9l4 2.5L1 14l5 3-3 2 9 5 9-5-3-2 5-3-4-2.5L23 9 12 2zm0 3.5L19 9l-7 4.5L5 9l7-4.5zM4 11.5l7 4.5v6L4 17v-5.5zm16 0V17l-7 4.5v-6l7-4.5z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-size: contain;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .invitation-card:hover {
+      transform: scale(1.01);
+    }
+
+    /* Header tanpa logo */
+    .header {
+      background: linear-gradient(135deg, #1a3c1a, #0e2a0e);
+      padding: 30px 20px 25px;
+      text-align: center;
+      color: white;
+      position: relative;
+      border-bottom: 2px solid #d4af37;
+      z-index: 1;
+    }
+
+    .assalam {
+      font-size: 1rem;
+      letter-spacing: 1px;
+      font-weight: 500;
+      background: rgba(0,0,0,0.4);
+      display: inline-block;
+      padding: 5px 16px;
+      border-radius: 40px;
+      backdrop-filter: blur(2px);
+      margin-top: 8px;
+      color: #FFE484;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      margin: 15px 0 5px;
+      font-weight: 700;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.5);
+      color: #f9e0a0;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      font-weight: 600;
+      background: #d4af37;
+      display: inline-block;
+      padding: 4px 18px;
+      border-radius: 50px;
+      color: #1a3c1a;
+      margin-top: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    /* Nama tamu dengan gaya emas */
+    .guest-name {
+      background: #1c1c1c;
+      margin: 25px 20px 0;
+      padding: 14px 12px;
+      border-radius: 60px;
+      text-align: center;
+      box-shadow: 0 5px 12px rgba(0,0,0,0.3);
+      border: 1px solid #d4af37;
+      position: relative;
+      z-index: 1;
+    }
+
+    .guest-name p {
+      font-size: 1rem;
+      color: #e0c87c;
+      letter-spacing: 0.5px;
+    }
+
+    .guest-name span {
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: #f5c542;
+      display: inline-block;
+      background: #2a2a2a;
+      padding: 5px 18px;
+      border-radius: 40px;
+      margin-top: 6px;
+      border: 1px solid #b68b30;
+    }
+
+    /* CONTENT GELAP ELEGAN dengan aksen emas */
+    .content {
+      padding: 20px 28px 35px;
+      background: #121212;
+      background: linear-gradient(145deg, #161616 0%, #0a0a0a 100%);
+      color: #f0f0f0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .invitation-text {
+      text-align: center;
+      margin: 15px 0;
+      font-size: 1rem;
+      line-height: 1.5;
+      color: #f5e2b0;
+    }
+
+    .opening {
+      font-style: italic;
+      border-left: 4px solid #d4af37;
+      padding-left: 15px;
+      background: #1f1f1f;
+      border-radius: 16px;
+      margin: 20px 0;
+      color: #e6d5a8;
+    }
+
+    .event-detail {
+      background: #1a1a1a;
+      border-radius: 28px;
+      padding: 20px;
+      margin: 25px 0;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.4);
+      border: 1px solid #3a3a3a;
+    }
+
+    .detail-item {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+      flex-wrap: wrap;
+    }
+
+    .detail-item i {
+      width: 40px;
+      font-size: 1.6rem;
+      color: #d4af37;
+      text-align: center;
+    }
+
+    .detail-text {
+      flex: 1;
+      color: #ddd;
+    }
+
+    .detail-text strong {
+      display: block;
+      font-weight: 700;
+      color: #f5c542;
+    }
+
+    .doa-section {
+      background: #1f1f1f;
+      border-radius: 24px;
+      padding: 20px;
+      text-align: center;
+      margin-top: 25px;
+      border: 1px solid #d4af37;
+    }
+
+    .doa-section p {
+      font-size: 1rem;
+      font-weight: 500;
+      color: #ece3c9;
+    }
+
+    .arabic {
+      font-size: 1.3rem;
+      font-family: 'Amiri', serif;
+      direction: rtl;
+      margin-bottom: 8px;
+      color: #f7d86c;
+    }
+
+    /* FOOTER GELAP ELEGAN */
+    .footer {
+      background: #0a0a0a;
+      background: linear-gradient(135deg, #0e0e0e, #050505);
+      text-align: center;
+      padding: 24px 20px;
+      border-top: 2px solid #d4af37;
+      font-size: 0.85rem;
+      color: #c0c0c0;
+      font-weight: 500;
+      position: relative;
+      z-index: 1;
+    }
+    .footer i {
+      color: #d4af37;
+      margin-right: 6px;
+    }
+    .footer .org-name {
+      font-weight: 700;
+      color: #ffdd88;
+      letter-spacing: 0.5px;
+    }
+
+    .rsvp-button {
+      background: #d4af37;
+      color: #0a0a0a;
+      font-weight: bold;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 50px;
+      font-size: 1rem;
+      width: 100%;
+      margin-top: 15px;
+      transition: 0.2s;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    .rsvp-button:hover {
+      background: #e7bc2c;
+      transform: scale(0.98);
+    }
+
+    @media (max-width: 480px) {
+      .invitation-card {
+        border-radius: 32px;
+      }
+      h1 {
+        font-size: 1.9rem;
+      }
+      .content {
+        padding: 16px 20px;
+      }
+      .detail-item {
+        gap: 12px;
+      }
+      .invitation-card::after {
+        width: 80px;
+        height: 80px;
+        bottom: 10px;
+        right: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="invitation-card">
+  <div class="header">
+    <div class="assalam">Assalamu'alaikum Warahmatullahi Wabarakatuh</div>
+    <h1>Halal Bihalal & Doa Bersama</h1>
+    <div class="subtitle">PSHT Ranting Sugihwaras</div>
+  </div>
+
+  <div class="guest-name" id="guestNameContainer">
+    <p>Kepada Yth. Bapak/Ibu/Saudara/i</p>
+    <span id="displayName">Seluruh Warga PSHT Ranting Sugihwaras</span>
+  </div>
+
+  <div class="content">
+    <div class="invitation-text">
+      Dengan memanjatkan puji syukur ke hadirat Allah SWT dan dalam suasana Idul Fitri yang penuh berkah, kami bermaksud mengundang Bapak/Ibu/Saudara(i) untuk hadir mempererat tali silaturahmi persaudaraan dalam acara <strong>Halal Bihalal dan Doa Bersama</strong>.
+    </div>
+
+    <div class="opening">
+      <i class="fas fa-handshake" style="color:#d4af37;"></i> "Mari kita jalin persaudaraan, saling memaafkan, dan mendoakan kebaikan bersama."
+    </div>
+
+    <div class="event-detail">
+      <div class="detail-item">
+        <i class="fas fa-calendar-alt"></i>
+        <div class="detail-text">
+          <strong>📅 Hari & Tanggal</strong>
+          Selasa Wage malam Rabu Kliwon <br> 7 April 2026
+        </div>
+      </div>
+      <div class="detail-item">
+        <i class="fas fa-clock"></i>
+        <div class="detail-text">
+          <strong>⏰ Waktu</strong>
+          19.30 WIB (sampai selesai)
+        </div>
+      </div>
+      <div class="detail-item">
+        <i class="fas fa-map-marker-alt"></i>
+        <div class="detail-text">
+          <strong>📍 Tempat</strong>
+          Sekretariat PSHT Ranting Sugihwaras <br> (Barat lapangan desa Bareng)
+        </div>
+      </div>
+      <div class="detail-item">
+        <i class="fas fa-tshirt"></i>
+        <div class="detail-text">
+          <strong>👕 Pakaian</strong>
+          Sakral
+        </div>
+      </div>
+      <div class="detail-item">
+        <i class="fas fa-bullhorn"></i>
+        <div class="detail-text">
+          <strong>📢 Keterangan</strong>
+          Tolong getok tular ke saudara sekitar
+        </div>
+      </div>
+    </div>
+
+    <div class="doa-section">
+      <div class="arabic">تَقَبَّلَ اللَّهُ مِنَّا وَمِنكُمْ</div>
+      <p>“Semoga Allah menerima amal ibadah kita dan kalian semua.”</p>
+      <p style="margin-top: 8px;">🙏 Mohon maaf lahir dan batin 🙏</p>
+    </div>
+
+    <button class="rsvp-button" id="rsvpBtn">
+      <i class="fab fa-whatsapp"></i> Konfirmasi Kehadiran
+    </button>
+    <div style="font-size: 0.7rem; text-align: center; margin-top: 12px; color: #aaa;">
+      *Konfirmasi untuk kelancaran acara
+    </div>
+  </div>
+
+  <div class="footer">
+    <i class="fas fa-hand-fist"></i> <span class="org-name">Keluarga Besar Persaudaraan Setia Hati Terate Ranting Sugihwaras</span><br>
+    Mengundang dengan hormat
+  </div>
+</div>
+
+<script>
+  function getParameterByName(name, url = window.location.href) {
+    name = name.replace(/[\[\]]/g, '\\$&');
+    const regex = new RegExp('[?&]' + name + '(=([^&#]*)|&|#|$)');
+    const results = regex.exec(url);
+    if (!results) return null;
+    if (!results[2]) return '';
+    return decodeURIComponent(results[2].replace(/\+/g, ' '));
+  }
+
+  let guestName = getParameterByName('to');
+  const nameSpan = document.getElementById('displayName');
+  if (guestName && guestName.trim() !== "") {
+    nameSpan.innerText = guestName.trim().toUpperCase();
+  } else {
+    nameSpan.innerText = "Seluruh Warga PSHT Ranting Sugihwaras";
+  }
+
+  const rsvpBtn = document.getElementById('rsvpBtn');
+  rsvpBtn.addEventListener('click', function() {
+    const currentName = nameSpan.innerText;
+    const message = `Assalamu'alaikum, saya ${currentName} mengonfirmasi kehadiran untuk acara Halal Bihalal & Doa Bersama PSHT Sugihwaras. Mohon maaf lahir batin.`;
+    const encodedMsg = encodeURIComponent(message);
+    const waNumber = "6285231189815";
+    window.open(`https://wa.me/${waNumber}?text=${encodedMsg}`, '_blank');
+  });
+</script>
+</body>
+</html>
